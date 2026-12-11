@@ -15,7 +15,7 @@ const Article = ({post, openPost}) => {
                     </a>
                 ) : post.title}
             </div>
-            <div className="body">{post.text}</div>
+            <div className="body multiline-text">{post.text}</div>
             <div className="footer">
                 <div className="right">Comments: {commentsCount}</div>
             </div>

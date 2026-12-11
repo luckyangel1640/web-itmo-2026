@@ -140,3 +140,7 @@ aside section .footer a:after {
     background-color: var(--message-background-color);
     text-align: center;
 }
+
+.multiline-text {
+    white-space: pre-wrap;
+}

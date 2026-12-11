@@ -1,6 +1,7 @@
 import React from 'react'
 import Article from '../Article/Article'
 import CommentForm from '../WriteComment/WriteComment'
+import Comment from '../Comment/Comment'
 
 const PostPage = ({post, users, canComment, addComment}) => {
     const comments = post.comments ?? []
@@ -18,10 +19,11 @@ const PostPage = ({post, users, canComment, addComment}) => {
                         const author = users.find((user) => user.id === comment.userId)
 
                         return (
-                            <li key={comment.id}>
-                                <strong>{author?.name ?? 'Unknown author'}</strong>
-                                <p>{comment.text}</p>
-                            </li>
+                            <Comment
+                                key={comment.id}
+                                authorName={author?.name ?? 'Unknown author'}
+                                text={comment.text}
+                            />
                         )
                     })}
                 </ul>

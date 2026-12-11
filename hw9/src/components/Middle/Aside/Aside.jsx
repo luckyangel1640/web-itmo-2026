@@ -7,7 +7,7 @@ const Aside = ({posts, openPost}) => {
     const sortedPosts = useMemo(() => {
         if (!posts)
             return []
-        return posts.sort((a, b) => b.id - a.id).slice(0, 2)
+        return [...posts].sort((a, b) => b.id - a.id).slice(0, 2)
     }, [posts])
 
     return (

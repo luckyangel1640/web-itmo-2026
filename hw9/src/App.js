@@ -20,7 +20,7 @@ function App({users: usersData, postsData}) {
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
-            const maxId = Math.max(...posts.map((post) => post.id)) + 1
+            const maxId = Math.max(0, ...posts.map((post) => post.id)) + 1
             return [...posts, {...post, id: maxId, comments: []}]
         })
     }, [])
@@ -78,6 +78,8 @@ function App({users: usersData, postsData}) {
                     />
                     : <p>Post not found</p>
             }
+            default:
+                return <p>Page not found</p>
         }
     }, [user, users, posts, createUser, createPost, openPost, selectedPostId, addComment])
 

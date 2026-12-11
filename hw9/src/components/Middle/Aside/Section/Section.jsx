@@ -6,7 +6,7 @@ const Section = ({post, openPost}) => {
             <div className="header">
                 {post.title}
             </div>
-            <div className="body">
+            <div className="body multiline-text">
                 {post.text}
             </div>
             <div className="footer">

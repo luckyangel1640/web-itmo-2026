@@ -4,18 +4,17 @@ const WriteComment = ({onAddComment}) => {
 
     const textInputRef = useRef(null)
     const [error, setError] = useState('')
+    const [text, setText] = useState('')
 
     const handleSubmit = (event) => {
         event.preventDefault()
-        const text = textInputRef.current.value.trim()
-
-        if (text.length === 0) {
+        const commentText = text.trim()
+        if (commentText.length === 0) {
             setError('Comment cannot be empty')
             return
         }
-
-        onAddComment(text)
-        textInputRef.current.value = ''
+        onAddComment(commentText)
+        setText('')
         setError('')
     }
 
@@ -25,10 +24,11 @@ const WriteComment = ({onAddComment}) => {
                 <label htmlFor="comment-text">Your comment</label>
             </div>
             <textarea
-                id="comment-text"
-                rows={4}
-                ref={textInputRef}
-                onChange={() => setError('')}
+                value={text}
+                onChange={(event) => {
+                    setText(event.target.value)
+                    setError('')
+                }}
             />
             {error && <div>{error}</div>}
             <div>
